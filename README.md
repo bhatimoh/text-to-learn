@@ -232,8 +232,4 @@ Lesson
 └── module: ObjectId → Module
 ```
 
----
-
-## 👤 Author
-
 Built for the AI-Powered Course Generator Hackathon.
