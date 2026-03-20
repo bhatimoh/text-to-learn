@@ -1,0 +1,262 @@
+/**
+ * src/index.css
+ * =============
+ * GLOBAL STYLES
+ *
+ * This file contains:
+ *  1. CSS Reset: Normalizes browser default styles
+ *  2. Custom properties (CSS variables) for theming
+ *  3. Base element styles
+ *  4. Utility classes used across components
+ *  5. Custom scrollbar styling
+ *  6. Animation keyframes
+ *
+ * Note: Chakra UI provides most component styling.
+ * This file handles global resets and custom utilities
+ * that Chakra doesn't cover.
+ */
+
+/* ─── CSS Reset ─────────────────────────────────────────────────────────────── */
+/* Box-sizing: Include padding and border in element width/height calculations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Root Variables ─────────────────────────────────────────────────────────── */
+/* CSS custom properties for consistent theming across the application */
+:root {
+  /* Font sizes using fluid typography */
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.875rem;   /* 14px */
+  --font-md: 1rem;       /* 16px */
+  --font-lg: 1.125rem;   /* 18px */
+  --font-xl: 1.25rem;    /* 20px */
+  --font-2xl: 1.5rem;    /* 24px */
+  --font-3xl: 1.875rem;  /* 30px */
+  --font-4xl: 2.25rem;   /* 36px */
+
+  /* Spacing scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+
+  /* Brand colors */
+  --color-primary: #2196f3;
+  --color-primary-dark: #1976d2;
+  --color-accent: #00bcd4;
+
+  /* Sidebar width */
+  --sidebar-width: 280px;
+
+  /* Navbar height */
+  --navbar-height: 64px;
+
+  /* Transition speed */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* ─── Base HTML/Body Styles ──────────────────────────────────────────────────── */
+html {
+  /* Smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+  /* Prevent horizontal overflow */
+  overflow-x: hidden;
+}
+
+body {
+  /* Default font stack - Inter is loaded from system/Google Fonts */
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, sans-serif;
+  /* Prevent text from being too wide for comfortable reading */
+  line-height: 1.6;
+  /* Anti-aliased font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Link Styles ────────────────────────────────────────────────────────────── */
+a {
+  /* Remove default blue color (Chakra handles link styling) */
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Heading Styles ─────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+/* ─── Code and Pre Elements ──────────────────────────────────────────────────── */
+/* Base styles for code elements (enhanced by react-syntax-highlighter) */
+code, pre {
+  font-family: "JetBrains Mono", "Fira Code", "Fira Mono", Consolas, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  overflow-x: auto;  /* Horizontal scroll for long code lines */
+  white-space: pre;  /* Preserve all whitespace and line breaks */
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────────────────────── */
+/* Styling for webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px;   /* Thin scrollbar */
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(128, 128, 128, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128, 128, 128, 0.7);
+}
+
+/* Firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
+}
+
+/* ─── Selection Styling ──────────────────────────────────────────────────────── */
+/* Custom text selection color */
+::selection {
+  background-color: rgba(33, 150, 243, 0.3);
+  color: inherit;
+}
+
+/* ─── Animation Keyframes ────────────────────────────────────────────────────── */
+
+/* Fade in from below - used for page transitions and card appearances */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in - used for loading states */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Pulse - used for loading skeletons and AI generation indicators */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Spin - used for loading spinners */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Shimmer - used for skeleton loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────────── */
+
+/* Fade in animation utility */
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(128, 128, 128, 0.1) 25%,
+    rgba(128, 128, 128, 0.2) 50%,
+    rgba(128, 128, 128, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Screen reader only text (accessible but visually hidden) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Lesson Content Styles ──────────────────────────────────────────────────── */
+/* Styles for rendered lesson content blocks */
+.lesson-content {
+  /* Maximum width for readable line length (65-75 chars is optimal) */
+  max-width: 800px;
+  /* Center the content */
+  margin: 0 auto;
+}
+
+/* Code block container */
+.code-block-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+/* Code language label */
+.code-language-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* ─── Print Styles ───────────────────────────────────────────────────────────── */
+/* Used when generating PDF exports of lessons */
+@media print {
+  /* Hide navigation elements when printing */
+  nav, aside, .no-print {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  /* Ensure code blocks wrap properly in print */
+  pre, code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
