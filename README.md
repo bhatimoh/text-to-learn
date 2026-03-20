@@ -2,15 +2,6 @@
 
 Transform any topic into a complete, structured online course powered by Google Gemini AI.
 
----
-
-## 🚀 Live Demo
-
-- **Frontend:** [https://your-app.vercel.app](https://your-app.vercel.app)
-- **Backend API:** [https://your-backend.onrender.com](https://your-backend.onrender.com)
-- **Health Check:** [https://your-backend.onrender.com/health](https://your-backend.onrender.com/health)
-
----
 
 ## ✨ Features
 
